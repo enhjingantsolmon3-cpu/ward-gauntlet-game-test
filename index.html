@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>MED2026: Ward Gauntlet</title>
+<meta name="claude:search" content="A retro 8-bit co-op hospital platformer. Interns in graduation caps jump between platforms, treat a giant patient with the right tool, dodge attacks, grab coffee for hearts, and face a professor's final exam. Looks like an NES boss fight.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#14182b">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+</head>
+<body>
+<div id="app" data-screen="title">
+  <main id="stage"><canvas id="game" aria-label="Game view"></canvas></main>
+
+  <section id="title" class="screen">
+    <div class="panel">
+      <header>
+        <h1><span>MED2026</span> Ward Gauntlet</h1>
+      </header>
+      <div class="cols">
+        <div class="col" id="look">
+          <div class="me">
+            <canvas id="avatar" width="16" height="20" aria-hidden="true"></canvas>
+            <label for="name">Name<input id="name" maxlength="8" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="INTERN"></label>
+          </div>
+          <div class="pick"><h2 id="l-scrub">Scrubs</h2><div id="scrubs" role="radiogroup" aria-labelledby="l-scrub"></div></div>
+          <div class="pick"><h2 id="l-cap">Cap</h2><div id="caps" role="radiogroup" aria-labelledby="l-cap"></div></div>
+          <div class="pick"><h2 id="l-skin">Skin</h2><div id="skins" role="radiogroup" aria-labelledby="l-skin"></div></div>
+        </div>
+        <div class="col">
+          <div class="modes" role="radiogroup" aria-label="Mode">
+            <button type="button" role="radio" id="mode-live">Live room</button>
+            <button type="button" role="radio" id="mode-test">Test: bots / local keys</button>
+          </div>
+          <div id="test-box">
+            <div class="row">
+              <span id="l-bots">CPU interns</span>
+              <span class="step" role="group" aria-labelledby="l-bots"><button type="button" id="bots-less" aria-label="Fewer bots">-</button><output id="bots">2</output><button type="button" id="bots-more" aria-label="More bots">+</button></span>
+            </div>
+            <label class="row check" for="keys2"><span>2nd player on this keyboard</span><input type="checkbox" id="keys2"></label>
+            <button type="button" id="quick" class="go">Start test match</button>
+            <p class="hint" id="tabs-hint">Or use a code below to link two tabs of this browser, with no server.</p>
+          </div>
+          <form id="join">
+            <label for="code">Ward code<input id="code" maxlength="6" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="4-6 LETTERS"></label>
+            <div class="pair"><button type="submit" id="btn-join">Join</button><button type="button" id="btn-host">Host</button></div>
+          </form>
+          <p id="msg" role="status"></p>
+          <p class="hint">Hit the patient with the tool the case needs. You have 2 hearts, coffee gives one back, and touching a downed friend revives them. Then comes the final exam.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="lobby" class="screen">
+    <div class="panel">
+      <div class="cols">
+        <div class="col">
+          <h2>Ward code</h2>
+          <p id="lobby-code"></p>
+          <button type="button" id="invite">Copy invite link</button>
+          <p class="hint" id="lobby-hint"></p>
+          <p class="hint" id="keys-help"></p>
+        </div>
+        <div class="col">
+          <h2 id="roster-title">Interns</h2>
+          <ul id="roster"></ul>
+          <button type="button" id="add-bot">Add CPU intern</button>
+          <button type="button" id="start" class="go">Start shift</button>
+          <p id="wait" class="hint">Waiting for the host to start.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="end" class="screen">
+    <div class="panel">
+      <h1 id="end-title"></h1>
+      <p id="end-sub"></p>
+      <div id="mvp"><canvas id="mvp-face" width="16" height="20" aria-hidden="true"></canvas><p><span>MVP healer</span><b id="mvp-name"></b></p></div>
+      <div class="scroll"><table><thead><tr><th>Intern</th><th>Healed</th><th>Right</th><th>Wrong</th><th>Revives</th></tr></thead><tbody id="scores"></tbody></table></div>
+      <p id="totals"></p>
+      <div class="pair"><button type="button" id="recap">Copy lobby recap</button><button type="button" id="again" class="go">Back to lobby</button></div>
+      <p id="end-wait" class="hint">The host can start the next shift.</p>
+      <textarea id="recap-text" readonly aria-label="Lobby recap"></textarea>
+    </div>
+  </section>
+
+  <div id="banner" role="status"><span id="banner-text"></span><button type="button" id="banner-btn"></button></div>
+
+  <div id="touch">
+    <p id="turn">Turn your phone sideways for a bigger ward.</p>
+    <div id="dpad" aria-label="Move"><i class="u"></i><i class="l"></i><i class="r"></i><i class="d"></i></div>
+    <div id="acts">
+      <button type="button" id="btn-swap">Swap</button>
+      <button type="button" id="btn-use"><canvas id="use-icon" width="10" height="10" aria-hidden="true"></canvas>Use</button>
+      <button type="button" id="btn-jump">Jump</button>
+    </div>
+  </div>
+
+  <button type="button" id="menu" aria-label="Menu" aria-expanded="false"><i></i><i></i><i></i></button>
+  <nav id="bar">
+    <button type="button" id="mute"></button>
+    <button type="button" id="full">Full screen</button>
+    <button type="button" id="leave">Leave</button>
+  </nav>
+</div>
+<script type="module" src="/src/main.ts"></script>
+</body>
+</html>
