@@ -49,6 +49,8 @@ npm run build
 PORT=8787 npm start
 ```
 
+On Railway, create a project from this GitHub repository, then use Settings > Networking > Generate Domain. `railway.json` sets the rest.
+
 Any host that runs Node and allows WebSockets works. Use a single instance, because rooms live in memory. To host the page somewhere else, build it with `VITE_RELAY_URL=wss://your-relay.example/ws`.
 
 ## How it fits together
